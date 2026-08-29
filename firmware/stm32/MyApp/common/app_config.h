@@ -11,4 +11,9 @@
 #define FEATURE_FALL_DETECTION 1
 #endif
 
+/* 1: 버튼→RGB→오디오 코덱 독립 진단. 제품 빌드 기본값은 반드시 0입니다. */
+#ifndef FEATURE_BUTTON_OUTPUT_TEST
+#define FEATURE_BUTTON_OUTPUT_TEST 0
+#endif
+
 #endif /* APP_CONFIG_H */

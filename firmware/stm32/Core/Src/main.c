@@ -22,6 +22,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app.h"
+#include "app_config.h"
+#if FEATURE_BUTTON_OUTPUT_TEST
+#include "button_output_test.h"
+#endif
 #include "uart_service.h"
 /* USER CODE END Includes */
 
@@ -103,8 +107,12 @@ int main(void)
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
   app_init(&hspi2, &huart1, &hi2c1);
+#if FEATURE_BUTTON_OUTPUT_TEST
+  button_output_test_init();
+#else
   /* USART1 D8/PA9 -> ESP32, USART2 -> ST-LINK USB 진단 복사본. */
   uart_service_set_tx_trace(&huart2);
+#endif
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -114,7 +122,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+#if FEATURE_BUTTON_OUTPUT_TEST
+    button_output_test_process();
+#else
     app_process();
+#endif
   }
   /* USER CODE END 3 */
 }

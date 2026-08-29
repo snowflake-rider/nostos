@@ -27,8 +27,19 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 # Core project settings
 project(${CMAKE_PROJECT_NAME})
 option(NOSTOS_PROTOCOL_V2 "Use v2 endpoint; requires trusted boot/session provider" OFF)
+option(BUTTON_OUTPUT_TEST "Diagnostic button -> RGB -> VS1003B output mode" OFF)
+if(BUTTON_OUTPUT_TEST AND NOSTOS_PROTOCOL_V2)
+    message(FATAL_ERROR "BUTTON_OUTPUT_TEST currently exercises the legacy button message path; disable NOSTOS_PROTOCOL_V2")
+endif()
 if(NOSTOS_PROTOCOL_V2)
     add_compile_definitions(NOSTOS_PROTOCOL_V2=1)
+endif()
+if(BUTTON_OUTPUT_TEST)
+    add_compile_definitions(
+        FEATURE_BUTTON_OUTPUT_TEST=1
+        FEATURE_ULTRASONIC_SENSOR=0
+        FEATURE_FALL_DETECTION=0
+    )
 endif()
 message("Build type: " ${CMAKE_BUILD_TYPE})
 
